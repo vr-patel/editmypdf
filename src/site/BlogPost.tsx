@@ -101,7 +101,7 @@ function Article({ slug }: { slug: string }) {
   const headings = useMemo(() => headingsOf(post.body), [post.body]);
   const related = relatedPosts(post, 3);
   useMeta({
-    title: post.title,
+    title: post.shortTitle ?? post.title,
     description: post.description,
     type: "article",
     keywords: [...post.tags, ...(post.keywords ?? [])],

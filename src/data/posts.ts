@@ -10,6 +10,9 @@ export type Hue = "accent" | "coral" | "teal" | "violet";
 export type Post = {
   slug: string;
   title: string;
+  // A shorter title for the <title> tag and link previews when the headline runs past what a
+  // results page shows (60 characters with the site's suffix); the page's H1 keeps the headline.
+  shortTitle?: string;
   description: string;
   // ISO date, used for ordering and display.
   date: string;
@@ -954,8 +957,9 @@ export const POSTS: Post[] = [
   {
     slug: "how-to-make-a-pdf-editable",
     title: "How to make a PDF editable (and when you don't need to)",
+    shortTitle: "How to make a PDF editable (and when not to)",
     description:
-      "Most PDFs are already editable; the viewer you opened them in can't edit. How to tell which kind you have (text, scan or locked) and the free fix for each.",
+      "Most PDFs are already editable; the viewer you opened them in can't. How to tell which kind you have (text, scan or locked) and the free fix for each.",
     date: "2026-11-18",
     tags: ["how-to", "pdf"],
     keywords: [
@@ -983,8 +987,9 @@ export const POSTS: Post[] = [
   {
     slug: "edit-pdf-on-mac-free",
     title: "How to edit a PDF on a Mac for free, including its text",
+    shortTitle: "Edit a PDF on a Mac for free, text included",
     description:
-      "Preview can't change the words already printed in a PDF. How to edit the text, fill in and sign a PDF on a Mac for free, with nothing to install or upload.",
+      "Preview can't change the words already printed in a PDF. How to edit the text, fill in and sign a PDF on a Mac for free, nothing to install or upload.",
     date: "2026-11-18",
     tags: ["how-to", "mac"],
     keywords: [
@@ -1012,8 +1017,9 @@ export const POSTS: Post[] = [
   {
     slug: "scans-cjk-text-and-colour-profiles",
     title: "Now open as intended: scans, Chinese, Japanese and Korean text, and colour profiles",
+    shortTitle: "Scans, CJK text and colour profiles now open",
     description:
-      "Scanned pages, Chinese, Japanese and Korean text and ICC colour now open as the file intends, and still nothing leaves this site. What changed, how it works, and the one-byte font bug I found on the way.",
+      "Scanned pages, Chinese, Japanese and Korean text and ICC colour now open as the file intends, and nothing leaves this site. What changed, and how.",
     date: "2026-11-09",
     tags: ["release", "pdf", "privacy"],
     keywords: [
@@ -1039,6 +1045,7 @@ export const POSTS: Post[] = [
   {
     slug: "edit-pdf-online-free-without-uploading",
     title: "How to edit a PDF online for free, without uploading it",
+    shortTitle: "How to edit a PDF online for free, no upload",
     description:
       "How to edit the text in a PDF for free, in your browser, with no sign-up, no watermark and no upload, and why I think that last part matters most.",
     date: "2026-11-04",
@@ -1066,8 +1073,9 @@ export const POSTS: Post[] = [
   {
     slug: "sign-pdf-online-free-without-uploading",
     title: "How to sign a PDF online for free, without uploading it",
+    shortTitle: "How to sign a PDF online for free, no upload",
     description:
-      "Add a typed or uploaded signature to a PDF in about a minute, free, with no account and no upload. Also: electronic versus digital signatures, and a one-minute way to check any tool's privacy claims.",
+      "Add a typed or uploaded signature to a PDF in a minute, free, with no account and no upload. Plus a one-minute check of any tool's privacy claims.",
     date: "2026-11-04",
     tags: ["how-to", "privacy", "signatures"],
     keywords: [
@@ -1092,8 +1100,9 @@ export const POSTS: Post[] = [
   {
     slug: "exporting-real-text",
     title: "Exporting edits as real text, in the page's own font",
+    shortTitle: "Exporting edits as real text in the PDF's font",
     description:
-      "How Edit My PDF removes the original strings from a page's content stream, embeds a subset of the font pdf.js decoded, and writes your edit as positioned text rather than a picture.",
+      "How Edit My PDF removes the original strings from the content stream, subsets the page's font and writes your edit as positioned text, not a picture.",
     date: "2026-10-28",
     tags: ["export", "fonts", "pdf-lib"],
     cover: { glyph: "Tj", hue: "accent" },
@@ -1126,8 +1135,9 @@ export const POSTS: Post[] = [
   {
     slug: "mixed-face-paragraphs",
     title: "Editing a paragraph that mixes bold, italic and regular as one block",
+    shortTitle: "Editing bold, italic and regular as one block",
     description:
-      "A textarea holds one font. A paragraph with a bold lead-in needs a contentEditable editor that owns its DOM, maps every edit into styled spans and keeps the page's line layout.",
+      "A textarea holds one font. A paragraph with a bold lead-in needs an editor that owns its DOM, maps edits into styled spans and keeps the page's lines.",
     date: "2026-10-14",
     tags: ["editor", "fonts"],
     cover: { glyph: "Aa", hue: "violet" },
@@ -1143,8 +1153,9 @@ export const POSTS: Post[] = [
   {
     slug: "exactly-as-the-page-prints-it",
     title: "Opening an element exactly as the page prints it",
+    shortTitle: "Opening text exactly as the page prints it",
     description:
-      "Fitting every run and line to its printed width, keeping a block's own baselines and breaks, measuring the baseline in the browser, and reading colour from the pixels.",
+      "Fitting each line to its printed width, keeping a block's baselines and breaks, measuring the baseline in the browser and reading colour from pixels.",
     date: "2026-10-07",
     tags: ["fidelity", "layout"],
     cover: { glyph: "Tw", hue: "teal" },
@@ -1160,8 +1171,9 @@ export const POSTS: Post[] = [
   {
     slug: "nothing-leaves-your-browser",
     title: "Nothing leaves your browser: how Edit My PDF is built",
+    shortTitle: "Nothing leaves your browser: how it is built",
     description:
-      "pdf.js in a web worker, pdf-lib for writing, IndexedDB for storage and no server at all. What that architecture buys, what it costs, and how to check it yourself.",
+      "pdf.js in a web worker, pdf-lib for writing, IndexedDB for storage and no server at all: what that buys, what it costs, and how to check it yourself.",
     date: "2026-09-30",
     tags: ["privacy", "architecture"],
     cover: { glyph: "{ }", hue: "teal" },
@@ -1178,7 +1190,7 @@ export const POSTS: Post[] = [
     slug: "why-editing-pdf-text-is-hard",
     title: "Why editing text inside a PDF is hard",
     description:
-      "No paragraphs, subset fonts with no space glyph, spacing operators that leak, phantom spaces, mixed faces and browsers that round: the real reasons a click can shift a line.",
+      "No paragraphs, fonts with no space glyph, spacing operators that leak, phantom spaces, mixed faces and browsers that round: why a click shifts a line.",
     date: "2026-09-16",
     tags: ["fonts", "pdf"],
     cover: { glyph: "¶", hue: "violet" },
