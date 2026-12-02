@@ -34,8 +34,9 @@ function Row({ label, them, us, names }: RowProps) {
 function Comparison({ tool }: { tool: Competitor }) {
   const title = `${PRODUCT.name} vs ${tool.name}`;
   useMeta({
-    // The name is already in the title, so no " — Edit My PDF" suffix.
-    title: `${title}: where files go, what is free, fonts`,
+    // The name is already in the title, so no " — Edit My PDF" suffix; with the longest tool name
+    // the whole title is 58 characters.
+    title: `${title}: price, privacy, fonts`,
     titleSuffix: false,
     description: `${tool.name} vs ${PRODUCT.name}: where files are processed, what is free, pricing and whether edits keep the page's font. Checked ${tool.checkedAt}.`,
     keywords: [`${tool.name} alternative`, `${tool.name} vs ${PRODUCT.name}`, `${tool.name} pricing`, "edit PDF text free", "PDF editor comparison"],

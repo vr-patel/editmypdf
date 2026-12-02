@@ -10,6 +10,9 @@ export type Hue = "accent" | "coral" | "teal" | "violet";
 export type Post = {
   slug: string;
   title: string;
+  // A shorter title for the <title> tag and link previews when the headline runs past what a
+  // results page shows (60 characters with the site's suffix); the page's H1 keeps the headline.
+  shortTitle?: string;
   description: string;
   // ISO date, used for ordering and display.
   date: string;
@@ -724,6 +727,7 @@ export const POSTS: Post[] = [
   {
     slug: "scans-cjk-text-and-colour-profiles",
     title: "Now open as intended: scans, Chinese, Japanese and Korean text, and colour profiles",
+    shortTitle: "Scans, CJK text and colour profiles now open",
     description:
       "Scanned pages, Chinese, Japanese and Korean text and ICC colour now open as the file intends, and nothing leaves this site. What changed, and how.",
     date: "2026-11-09",
@@ -751,6 +755,7 @@ export const POSTS: Post[] = [
   {
     slug: "edit-pdf-online-free-without-uploading",
     title: "How to edit a PDF online for free, without uploading it",
+    shortTitle: "How to edit a PDF online for free, no upload",
     description:
       "How to edit the text in a PDF for free, in your browser, with no sign-up, no watermark and no upload, and why I think that last part matters most.",
     date: "2026-11-04",
@@ -778,6 +783,7 @@ export const POSTS: Post[] = [
   {
     slug: "sign-pdf-online-free-without-uploading",
     title: "How to sign a PDF online for free, without uploading it",
+    shortTitle: "How to sign a PDF online for free, no upload",
     description:
       "Add a typed or uploaded signature to a PDF in a minute, free, with no account and no upload. Plus a one-minute check of any tool's privacy claims.",
     date: "2026-11-04",
@@ -804,6 +810,7 @@ export const POSTS: Post[] = [
   {
     slug: "exporting-real-text",
     title: "Exporting edits as real text, in the page's own font",
+    shortTitle: "Exporting edits as real text in the PDF's font",
     description:
       "How Edit My PDF removes the original strings from the content stream, subsets the page's font and writes your edit as positioned text, not a picture.",
     date: "2026-10-28",
@@ -838,6 +845,7 @@ export const POSTS: Post[] = [
   {
     slug: "mixed-face-paragraphs",
     title: "Editing a paragraph that mixes bold, italic and regular as one block",
+    shortTitle: "Editing bold, italic and regular as one block",
     description:
       "A textarea holds one font. A paragraph with a bold lead-in needs an editor that owns its DOM, maps edits into styled spans and keeps the page's lines.",
     date: "2026-10-14",
@@ -855,6 +863,7 @@ export const POSTS: Post[] = [
   {
     slug: "exactly-as-the-page-prints-it",
     title: "Opening an element exactly as the page prints it",
+    shortTitle: "Opening text exactly as the page prints it",
     description:
       "Fitting each line to its printed width, keeping a block's baselines and breaks, measuring the baseline in the browser and reading colour from pixels.",
     date: "2026-10-07",
@@ -872,6 +881,7 @@ export const POSTS: Post[] = [
   {
     slug: "nothing-leaves-your-browser",
     title: "Nothing leaves your browser: how Edit My PDF is built",
+    shortTitle: "Nothing leaves your browser: how it is built",
     description:
       "pdf.js in a web worker, pdf-lib for writing, IndexedDB for storage and no server at all: what that buys, what it costs, and how to check it yourself.",
     date: "2026-09-30",
