@@ -957,8 +957,9 @@ export const POSTS: Post[] = [
   {
     slug: "how-to-make-a-pdf-editable",
     title: "How to make a PDF editable (and when you don't need to)",
+    shortTitle: "How to make a PDF editable (and when not to)",
     description:
-      "Most PDFs are already editable; the viewer you opened them in can't edit. How to tell which kind you have (text, scan or locked) and the free fix for each.",
+      "Most PDFs are already editable; the viewer you opened them in can't. How to tell which kind you have (text, scan or locked) and the free fix for each.",
     date: "2026-11-18",
     tags: ["how-to", "pdf"],
     keywords: [
@@ -986,8 +987,9 @@ export const POSTS: Post[] = [
   {
     slug: "edit-pdf-on-mac-free",
     title: "How to edit a PDF on a Mac for free, including its text",
+    shortTitle: "Edit a PDF on a Mac for free, text included",
     description:
-      "Preview can't change the words already printed in a PDF. How to edit the text, fill in and sign a PDF on a Mac for free, with nothing to install or upload.",
+      "Preview can't change the words already printed in a PDF. How to edit the text, fill in and sign a PDF on a Mac for free, nothing to install or upload.",
     date: "2026-11-18",
     tags: ["how-to", "mac"],
     keywords: [
